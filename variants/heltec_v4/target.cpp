@@ -19,6 +19,11 @@ AutoDiscoverRTCClock rtc_clock(fallback_clock);
   #include <helpers/sensors/MicroNMEALocationProvider.h>
   MicroNMEALocationProvider nmea = MicroNMEALocationProvider(Serial1);
   EnvironmentSensorManager sensors = EnvironmentSensorManager(nmea);
+#elif ENV_INCLUDE_DCF77 == 1
+#include <helpers/sensors/DCF77TimeProvider.h>
+#define DCF_PIN 2 // Connection pin to DCF 77 device
+DCF77TimeProvider dcf = DCF77TimeProvider();
+EnvironmentSensorManager sensors = EnvironmentSensorManager(dcf);
 #else
   EnvironmentSensorManager sensors;
 #endif

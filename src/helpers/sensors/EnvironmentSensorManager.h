@@ -36,6 +36,8 @@ protected:
   void rakGPSInit();
   bool gpsIsAwake(uint8_t ioPin);
   #endif
+#elif ENV_INCLUDE_DCF77
+  TimeProvider *_clock;
   #endif
 
 
@@ -43,6 +45,9 @@ public:
   #if ENV_INCLUDE_GPS
   EnvironmentSensorManager(LocationProvider &location): _location(&location){};
   LocationProvider* getLocationProvider() { return _location; }
+#elif ENV_INCLUDE_DCF77
+  EnvironmentSensorManager(TimeProvider &clock) : _clock(&clock) {};
+  TimeProvider *getTimeProvider() { return _clock; }
   #else
   EnvironmentSensorManager(){};
   #endif

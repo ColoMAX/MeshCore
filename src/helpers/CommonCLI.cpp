@@ -670,6 +670,14 @@ void CommonCLI::handleCommand(uint32_t sender_timestamp, const char* command, ch
           *(dp-1) = 0; // remove last CR
         }
       }
+#if ENV_INCLUDE_DCF77 == 1
+    } else if (memcmp(command, "dcf77 sync", 11) == 0) {
+      TimeProvider *l = _sensors->getTimeProvider();
+      if (l != NULL) {
+        l->syncTime();
+      }
+
+#endif
 #if ENV_INCLUDE_GPS == 1
     } else if (memcmp(command, "gps on", 6) == 0) {
       if (_sensors->setSettingValue("gps", "1")) {
