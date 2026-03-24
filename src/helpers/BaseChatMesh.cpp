@@ -694,7 +694,7 @@ void BaseChatMesh::checkConnections() {
       memcpy(data, &now, 4);
       data[4] = REQ_TYPE_KEEP_ALIVE;
       memcpy(&data[5], &contact->sync_since, 4);
-    
+
       // calc expected ACK reply
       mesh::Utils::sha256((uint8_t *)&connections[i].expected_ack, 4, data, 9, self_id.pub_key, PUB_KEY_SIZE);
 
@@ -702,7 +702,7 @@ void BaseChatMesh::checkConnections() {
       if (pkt) {
         sendDirect(pkt, contact->out_path, contact->out_path_len);
       }
-    
+
       // schedule next KEEP_ALIVE
       connections[i].next_ping = futureMillis(connections[i].keep_alive_millis);
     }
@@ -716,8 +716,8 @@ void BaseChatMesh::resetPathTo(ContactInfo& recipient) {
 static ContactInfo* table;  // pass via global :-(
 
 static int cmp_adv_timestamp(const void *a, const void *b) {
-  int a_idx = *((int *)a);
-  int b_idx = *((int *)b);
+  short a_idx = *((short *)a);
+  short b_idx = *((short *)b);
   if (table[b_idx].last_advert_timestamp > table[a_idx].last_advert_timestamp) return 1;
   if (table[b_idx].last_advert_timestamp < table[a_idx].last_advert_timestamp) return -1;
   return 0;
